@@ -1,0 +1,32 @@
+# Local build products and the hash-verified PDF runtime
+*.exe
+*.dll
+*.pdb
+*.whl
+*.zip
+*.tmp
+*.log
+*.user
+*.suo
+*.bak
+bin/
+obj/
+dist/
+.vs/
+.vscode/
+.previous/
+Thumbs.db
+Desktop.ini
+
+# Documents, drafts and local settings
+*.doc
+*.docx
+*.pdf
+*.lock
+*.lnk
+*.pfx
+*.pem
+.env
+.env.*
+Recovery/
+Templates/
