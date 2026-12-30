@@ -1,0 +1,139 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="墨栖文档 · 打印预览" Width="1100" Height="790" MinWidth="760" MinHeight="510"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="#E8EEE7" FontFamily="Microsoft YaHei UI" FontSize="13"
+        Foreground="#17372B" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="TextBox">
+      <Setter Property="Height" Value="31"/>
+      <Setter Property="BorderBrush" Value="#CDDCD0"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="Foreground" Value="#18372C"/>
+      <Setter Property="CaretBrush" Value="#24604B"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Padding" Value="8,2"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Box" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    CornerRadius="5" BorderThickness="1">
+              <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Box" Property="BorderBrush" Value="#32755C"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".42"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="TextBlock" x:Key="Heading">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Margin" Value="0,0,0,9"/>
+    </Style>
+    <Style TargetType="TextBlock" x:Key="Caption">
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Foreground" Value="#4E675B"/>
+      <Setter Property="Margin" Value="0,0,9,0"/>
+    </Style>
+    <Style TargetType="Border" x:Key="Rule">
+      <Setter Property="Margin" Value="0,16"/>
+      <Setter Property="Height" Value="1"/>
+      <Setter Property="Background" Value="#DCE6DD"/>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="327"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="59"/><RowDefinition Height="*"/><RowDefinition Height="63"/></Grid.RowDefinitions>
+    <Border Grid.ColumnSpan="2" Background="#FAFCF9" BorderBrush="#D8E3D8" BorderThickness="0,0,0,1" Padding="24,0">
+      <DockPanel>
+        <Path Data="M4,6 V1 H15 V6 M4,14 H1 V6 H18 V14 H15 M4,10 H15 V18 H4 Z M14,8 H16" Stroke="#24604B"
+              StrokeLineJoin="Round" StrokeThickness="1.6" VerticalAlignment="Center" Margin="0,0,12,0"/>
+        <TextBlock Text="打印预览" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <Border Width="1" Height="19" Background="#D5DFD6" Margin="19,0"/>
+        <TextBlock x:Name="PaperSummary" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#416653" Margin="17,0,0,0"/>
+        <TextBlock x:Name="DocumentTitle" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#51655A"/>
+      </DockPanel>
+    </Border>
+    <Border Grid.Row="1" Background="#FAFCF9" BorderBrush="#D6E1D8" BorderThickness="0,0,1,0">
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="23,18,21,18">
+          <TextBlock Text="纸张" Style="{StaticResource Heading}"/>
+          <ComboBox x:Name="PaperSize" Style="{DynamicResource EditChoice}" Margin="0" AutomationProperties.Name="纸张大小"/>
+          <DockPanel Margin="0,9,0,0">
+            <TextBlock Text="方向" Style="{StaticResource Caption}" Width="31"/>
+            <ComboBox x:Name="Orientation" Style="{DynamicResource EditChoice}" Margin="0" AutomationProperties.Name="纸张方向"/>
+          </DockPanel>
+          <Border Style="{StaticResource Rule}"/>
+          <DockPanel>
+            <TextBlock Text="页边距" Style="{StaticResource Heading}"/>
+            <TextBlock Text="毫米" Style="{StaticResource Caption}" Margin="9,0,0,8" FontSize="12"/>
+          </DockPanel>
+          <ComboBox x:Name="MarginPreset" Style="{DynamicResource EditChoice}" Margin="0,0,0,10" AutomationProperties.Name="页边距预设"/>
+          <UniformGrid Columns="2" Rows="2">
+            <DockPanel Margin="0,0,10,8"><TextBlock Style="{StaticResource Caption}" Text="上"/><TextBox x:Name="TopMargin" MaxLength="6" AutomationProperties.Name="上边距"/></DockPanel>
+            <DockPanel Margin="10,0,0,8"><TextBlock Style="{StaticResource Caption}" Text="下"/><TextBox x:Name="BottomMargin" MaxLength="6" AutomationProperties.Name="下边距"/></DockPanel>
+            <DockPanel Margin="0,0,10,0"><TextBlock Style="{StaticResource Caption}" Text="左"/><TextBox x:Name="LeftMargin" MaxLength="6" AutomationProperties.Name="左边距"/></DockPanel>
+            <DockPanel Margin="10,0,0,0"><TextBlock Style="{StaticResource Caption}" Text="右"/><TextBox x:Name="RightMargin" MaxLength="6" AutomationProperties.Name="右边距"/></DockPanel>
+          </UniformGrid>
+          <Border Style="{StaticResource Rule}"/>
+          <TextBlock Text="页眉和页脚" Style="{StaticResource Heading}"/>
+          <DockPanel Margin="0,0,0,9"><TextBlock Text="页眉" Style="{StaticResource Caption}" Width="31"/><TextBox x:Name="Header" MaxLength="160" AutomationProperties.Name="页眉文字"/></DockPanel>
+          <DockPanel><TextBlock Text="页脚" Style="{StaticResource Caption}" Width="31"/><TextBox x:Name="Footer" MaxLength="160" AutomationProperties.Name="页脚文字"/></DockPanel>
+          <Border Style="{StaticResource Rule}"/>
+          <TextBlock Text="自动页码" Style="{StaticResource Heading}"/>
+          <DockPanel>
+            <TextBlock Text="位置" Style="{StaticResource Caption}" Width="31"/>
+            <ComboBox x:Name="NumberPosition" Style="{DynamicResource EditChoice}" Margin="0" AutomationProperties.Name="页码位置"/>
+          </DockPanel>
+          <DockPanel x:Name="NumberOptions" Margin="0,9,0,0">
+            <TextBlock Text="样式" Style="{StaticResource Caption}" Width="31"/>
+            <TextBox x:Name="StartNumber" Width="56" MaxLength="4" DockPanel.Dock="Right" AutomationProperties.Name="起始页码"/>
+            <TextBlock Text="起始" DockPanel.Dock="Right" Style="{StaticResource Caption}" Margin="10,0,6,0"/>
+            <ComboBox x:Name="NumberStyle" Style="{DynamicResource EditChoice}" Margin="0" AutomationProperties.Name="页码格式"/>
+          </DockPanel>
+          <TextBlock x:Name="LayoutHint" Margin="0,16,0,0" Foreground="#586E62" FontSize="12" TextWrapping="Wrap"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+    <Grid Grid.Row="1" Grid.Column="1" Background="#E8EEE7">
+      <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="48"/></Grid.RowDefinitions>
+      <ScrollViewer x:Name="PreviewScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CanContentScroll="False">
+        <Border Background="White" Margin="22" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Border.Effect><DropShadowEffect Color="#183C2D" Opacity=".15" BlurRadius="12" Direction="270" ShadowDepth="3"/></Border.Effect>
+          <Image x:Name="PaperView" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="当前打印页"/>
+        </Border>
+      </ScrollViewer>
+      <Border x:Name="ErrorBox" Grid.Row="1" Background="#FFF4E2" CornerRadius="6" Margin="14,5" Padding="12,8" Visibility="Collapsed">
+        <TextBlock x:Name="LayoutError" Foreground="#863B13" TextWrapping="Wrap"/>
+      </Border>
+      <StackPanel Grid.Row="2" HorizontalAlignment="Center" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="BackPage" Style="{DynamicResource ToolbarButton}" Content="‹" FontSize="19" ToolTip="上一页  Page Up" Padding="12,1" AutomationProperties.Name="上一页"/>
+        <TextBox x:Name="PreviewPage" Width="51" TextAlignment="Center" MaxLength="6" AutomationProperties.Name="预览页码"/>
+        <TextBlock x:Name="PageTotal" VerticalAlignment="Center" Margin="9,0,2,0"/>
+        <Button x:Name="NextPage" Style="{DynamicResource ToolbarButton}" Content="›" FontSize="19" ToolTip="下一页  Page Down" Padding="12,1" AutomationProperties.Name="下一页"/>
+        <Border Style="{DynamicResource Divider}"/>
+        <Button x:Name="Smaller" Content="−" FontSize="17" Style="{DynamicResource ToolbarButton}" ToolTip="缩小" Padding="9,1"/>
+        <TextBlock x:Name="ScaleLabel" Width="47" TextAlignment="Center" VerticalAlignment="Center"/>
+        <Button x:Name="Larger" Content="+" FontSize="17" Style="{DynamicResource ToolbarButton}" ToolTip="放大" Padding="9,1"/>
+        <Button x:Name="FitPage" Content="整页" Style="{DynamicResource ToolbarButton}" ToolTip="适应窗口"/>
+      </StackPanel>
+    </Grid>
+    <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#FAFCF9" BorderBrush="#D7E3D9" BorderThickness="0,1,0,0" Padding="17,0">
+      <DockPanel VerticalAlignment="Center">
+        <Button x:Name="ResetSettings" Content="恢复默认" Style="{DynamicResource ToolbarButton}" DockPanel.Dock="Left"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="Cancel" Content="取消" IsCancel="True" Style="{DynamicResource ToolbarButton}"/>
+          <Button x:Name="Apply" Content="应用设置" Style="{DynamicResource ToolbarButton}" Margin="6,0"/>
+          <Button x:Name="Export" Content="导出 PDF" Style="{DynamicResource ToolbarButton}" Background="#E2EEE4" Margin="2,0,11,0" Height="38"/>
+          <Button x:Name="Print" Content="打印…" MinWidth="94" Style="{DynamicResource PrimaryButton}"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>
