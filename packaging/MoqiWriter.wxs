@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="墨栖文档" Manufacturer="Moqi Writer" Language="2052"
+           Codepage="936" Version="$(var.Version)" UpgradeCode="0FDC6589-A8E6-4D49-A7FB-02C4E7E69BE6">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
+             Description="墨栖文档 · Word 编辑与 PDF 阅读" SummaryCodepage="936"/>
+    <MajorUpgrade DowngradeErrorMessage="本机已经安装了更新版本的墨栖文档。"/>
+    <MediaTemplate EmbedCab="yes"/>
+    <Icon Id="Moqi.ico" SourceFile="$(var.Source)\reader.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Moqi.ico"/>
+    <!-- The component key paths are per-user registry values. Restore the chosen
+         directory for MSI repair, upgrades and removal from Windows Settings. -->
+    <Property Id="INSTALLFOLDER" Secure="yes">
+      <RegistrySearch Id="FindInstallFolder" Root="HKCU" Key="Software\MoqiWriter\Setup" Name="Path" Type="raw" Win64="yes"/>
+    </Property>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/leiluoguzhenhoumula-commits/moqi-writer"/>
+    <PropertyRef Id="WIX_IS_NETFRAMEWORK_48_OR_LATER_INSTALLED"/>
+    <Condition Message="请先安装 .NET Framework 4.8 或更高版本，再安装墨栖文档。">
+      Installed OR WIX_IS_NETFRAMEWORK_48_OR_LATER_INSTALLED
+    </Condition>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+          <Directory Id="INSTALLFOLDER" Name="MoqiWriter">
+            <Component Id="Application" Guid="0341ABCB-DB4A-44A2-8609-4BD31C550DB6" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\MoqiWriter\Setup" Name="Path" Value="[INSTALLFOLDER]" Type="string" KeyPath="yes"/>
+              <File Id="MoqiExe" Source="$(var.Payload)\MoqiWriter.exe" Checksum="yes"/>
+              <File Id="Pdfium" Source="$(var.Payload)\pdfium.dll" Checksum="yes"/>
+              <File Id="ReadMe" Source="$(var.Payload)\README.md"/>
+              <File Id="Spelling" Source="$(var.Payload)\Spelling-License.txt"/>
+              <RemoveFolder Id="RemoveAppDirectory" On="uninstall"/>
+            </Component>
+            <Directory Id="DocsFolder" Name="docs">
+              <Component Id="Documentation" Guid="0589C4D2-B620-441B-959C-2144F59B2736" Win64="yes">
+                <RegistryValue Root="HKCU" Key="Software\MoqiWriter\Setup" Name="Docs" Value="1" Type="integer" KeyPath="yes"/>
+                <File Id="HomeImage" Source="$(var.Payload)\docs\home.png"/>
+                <RemoveFolder Id="RemoveDocs" On="uninstall"/>
+              </Component>
+            </Directory>
+            <Directory Id="LicensesFolder" Name="PDFium-Licenses">
+              <Component Id="Licenses" Guid="6562507E-0059-458F-BCB1-18440494CFC7" Win64="yes">
+                <RegistryValue Root="HKCU" Key="Software\MoqiWriter\Setup" Name="Notices" Value="1" Type="integer" KeyPath="yes"/>
+                <?include Notices.wxi ?>
+                <RemoveFolder Id="RemoveNotices" On="uninstall"/>
+              </Component>
+            </Directory>
+          </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Component Id="StartMenu" Guid="796CF58B-7A7B-48C1-BF94-CC08BC46B15E" Win64="yes">
+          <Shortcut Id="StartMoqi" Name="墨栖文档" Target="[INSTALLFOLDER]MoqiWriter.exe"
+                    Description="Word 编辑与 PDF 阅读" WorkingDirectory="INSTALLFOLDER" Icon="Moqi.ico"/>
+          <RegistryValue Root="HKCU" Key="Software\MoqiWriter\Setup" Name="StartMenu" Value="1" Type="integer" KeyPath="yes"/>
+        </Component>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Title="墨栖文档" Level="1">
+      <ComponentRef Id="Application"/>
+      <ComponentRef Id="Documentation"/>
+      <ComponentRef Id="Licenses"/>
+      <ComponentRef Id="StartMenu"/>
+    </Feature>
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER"/>
+    <UI>
+      <UIRef Id="WixUI_InstallDir"/>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="10">NOT Installed</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="10">1</Publish>
+    </UI>
+    <UIRef Id="WixUI_ErrorProgressText"/>
+  </Product>
+</Wix>

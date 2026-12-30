@@ -4,11 +4,16 @@
 
 在同一个窗口写作、审阅 DOCX 和阅读 PDF。用 `F6` 切换 Word 的只读与可写模式，用 `Ctrl+F` 搜索文字或扫描页。OCR、拼写和中文语法检查都在本机完成。
 
+[**下载安装版 MSI**](https://github.com/leiluoguzhenhoumula-commits/moqi-writer/releases/download/v2.7.0/MoqiWriter-2.7.0-Setup-x64.msi)　·　[免安装版 ZIP](https://github.com/leiluoguzhenhoumula-commits/moqi-writer/releases/download/v2.7.0/MoqiWriter-2.7.0-Windows-x64.zip)　·　[2.7 发布说明和校验值](https://github.com/leiluoguzhenhoumula-commits/moqi-writer/releases/tag/v2.7.0)
+
 ![墨栖文档首页，可选择只读或可写，也可直接新建或使用模板](docs/home.png)
 
 ## 快速开始
 
-- 适用于 64 位 Windows 10/11 和 .NET Framework 4.8。若已取得便携版 `MoqiWriter-Windows-x64.zip`，请完整解压，双击 `MoqiWriter.exe`。请把 `pdfium.dll` 保留在程序旁边。
+- 适用于 64 位 Windows 10/11，需要 .NET Framework 4.8 或更高版本。
+- **安装版**　双击 MSI 文件，按向导为当前用户安装。在开始菜单搜索「墨栖文档」即可启动。可以在 Windows 设置的「应用」中卸载。
+- **免安装版**　将 ZIP 完整解压到独立文件夹，双击 `MoqiWriter.exe`。请把 `pdfium.dll` 保留在程序旁边。
+- 本版未进行代码签名。请从本仓库的 [Releases](https://github.com/leiluoguzhenhoumula-commits/moqi-writer/releases/tag/v2.7.0) 下载，可用 PowerShell 的 `Get-FileHash` 核对附件与 `SHA256SUMS.txt` 中的校验值。
 - 如果下载的是 GitHub 源码，在项目目录打开 PowerShell，运行下方命令。第一次构建会从 PyPI 获取固定版本的 PDFium。构建成功后可直接运行 `MoqiWriter.exe`，也可把生成的便携包复制到其他电脑。
 
 ```powershell
@@ -118,6 +123,14 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Package
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-Editor.ps1 -CheckPdf
+```
+
+### 制作 Windows 安装包
+
+在项目根目录运行下方命令。脚本下载并校验 WiX 3.14.1 构建工具，使用同一份程序文件生成 MSI、便携 ZIP 和 SHA-256 清单。输出位于 `dist\v2.7.0\assets`。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\packaging\Build-Release.ps1
 ```
 
 ## 第三方组件
